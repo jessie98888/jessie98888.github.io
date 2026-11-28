@@ -521,6 +521,11 @@ button{ font:inherit; color:inherit; }
   background:linear-gradient(180deg,#b3804e,#8a5a33 55%,#6b4325);
   box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,180,.28);
 }
+.desk::after{
+  content:""; position:absolute; left:0; right:0; bottom:-3%; height:9%;
+  background:radial-gradient(50% 46% at 50% 50%, rgba(0,0,0,.5), rgba(0,0,0,0) 72%);
+  filter:blur(3px); pointer-events:none; z-index:-1;
+}
 .desk__top::after{
   content:""; position:absolute; left:0; right:0; bottom:-6px; height:6px;
   background:linear-gradient(180deg,#4f3018,#38200f);
