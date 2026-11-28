@@ -767,7 +767,7 @@ button{ font:inherit; color:inherit; }
 
 /* ---------------------------------------------------------------- beanbag sofa */
 .sofa{
-  left:70%; top:69%; width:22%; height:20%;
+  left:73%; top:69%; width:20%; height:20%;
   z-index:6;
 }
 .sofa__body{
@@ -1403,7 +1403,6 @@ button{ font:inherit; color:inherit; }
       <div class="obj sofa" data-obj="sofa" role="button" tabindex="0" aria-label="빈백 소파">
         <div class="sofa__body"></div>
         <div class="sofa__cushion"></div>
-        <div class="sofa__throw"></div>
       </div>
 
       <div class="floor"></div>
@@ -1897,7 +1896,7 @@ button{ font:inherit; color:inherit; }
         '<div class="sticky s1">Yong의<br>작은 아지트</div>';
     } else {
       corkNotes.innerHTML = preview.map(function (t, i) {
-        var shortText = t.text.length > 18 ? t.text.slice(0, 18) + '…' : t.text;
+        var shortText = t.text.length > 12 ? t.text.slice(0, 12) + '…' : t.text;
         return '<div class="sticky s' + (i % 3) + '">' + esc(shortText) + '</div>';
       }).join('');
     }
