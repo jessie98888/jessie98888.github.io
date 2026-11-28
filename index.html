@@ -230,7 +230,7 @@ button{ font:inherit; color:inherit; }
 /* string lights */
 .strings{
   position:absolute; top:1%; left:3%; width:94%; height:16%;
-  z-index:4; pointer-events:none;
+  z-index:13; pointer-events:none;
   opacity:.9;
   filter:drop-shadow(0 0 6px rgba(255,196,120,.55));
 }
@@ -361,7 +361,7 @@ button{ font:inherit; color:inherit; }
 /* ---------------------------------------------------------------- neon sign */
 .neon{
   right:5%; top:7%; width:36%;
-  z-index:5;
+  z-index:13;
   text-align:center;
   padding:2% 1%;
   border-radius:14px;
@@ -824,7 +824,7 @@ button{ font:inherit; color:inherit; }
 }
 .mood-layer--day{ background:radial-gradient(70% 60% at 22% 24%, rgba(255,226,180,.55), transparent 70%); }
 .mood-layer--dusk{ background:radial-gradient(80% 70% at 18% 30%, rgba(255,150,90,.55), transparent 72%), linear-gradient(180deg, rgba(120,60,90,.25), rgba(30,15,30,.35)); }
-.mood-layer--night{ background:radial-gradient(90% 80% at 60% 40%, rgba(40,60,140,.35), transparent 75%), linear-gradient(180deg, rgba(6,10,24,.62), rgba(4,6,14,.72)); mix-blend-mode:multiply; }
+.mood-layer--night{ background:radial-gradient(90% 80% at 60% 40%, rgba(40,60,140,.30), transparent 75%), linear-gradient(180deg, rgba(6,10,24,.44), rgba(4,6,14,.56)); mix-blend-mode:multiply; }
 .stage[data-mood="day"] .mood-layer--day,
 .stage[data-mood="dusk"] .mood-layer--dusk,
 .stage[data-mood="night"] .mood-layer--night{ opacity:1; }
