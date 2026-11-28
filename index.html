@@ -848,6 +848,28 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   }
   .mcard__empty{ font-size:12px; color:var(--ink-mute); padding:2px 0 4px; }
   .mcard__more{ font-size:11px; color:var(--ink-mute); margin-top:6px; }
+  .mcard__add{ display:flex; gap:6px; margin-top:10px; }
+  .mcard__add input{
+    flex:1; min-width:0;
+    padding:9px 12px;
+    border-radius:11px;
+    border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.6);
+    color:var(--ink);
+    font-family:inherit; font-size:12.5px;
+    outline:none;
+  }
+  body[data-mood="night"] .mcard__add input{ background:rgba(0,0,0,.26); }
+  .mcard__add input::placeholder{ color:var(--ink-mute); }
+  .mcard__add input:focus{ border-color:rgba(31,154,162,.55); }
+  .mcard__add button{
+    width:38px; flex:0 0 auto;
+    border:0; border-radius:11px;
+    background:linear-gradient(165deg,#1f9aa2,#0d7f88);
+    color:#fff; font-size:16px; font-weight:700; line-height:1;
+    cursor:pointer;
+  }
+  body[data-mood="night"] .mcard__add button{ background:linear-gradient(165deg,#bff6ff,#4bd8e2); color:#062a2c; }
   .mcard__memo{
     margin:0;
     font-family:"Gaegu","Noto Sans KR",sans-serif;
@@ -1033,6 +1055,10 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
       <ul class="mcard__list" id="mcardList"></ul>
       <p class="mcard__empty" id="mcardEmpty">아직 할 일이 없어. 보드를 열어 첫 번째를 적어볼까?</p>
       <p class="mcard__more" id="mcardMore" hidden></p>
+      <form class="mcard__add" id="mcardForm" autocomplete="off">
+        <input id="mcardInput" type="text" maxlength="80" placeholder="할 일 바로 추가" aria-label="할 일 바로 추가">
+        <button type="submit" aria-label="추가">+</button>
+      </form>
     </section>
 
     <section class="mcard mobile-only" id="memoCard" aria-label="오늘의 메모 요약">
@@ -1561,6 +1587,16 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
     todoInput.value = '';
     todoInput.focus();
   });
+
+  var mcardInput = $('#mcardInput');
+  var mcardForm = $('#mcardForm');
+  if (mcardForm) {
+    mcardForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      addTodo(mcardInput.value);
+      mcardInput.value = '';
+    });
+  }
 
   /* ---------------------------------------------------------------- memo */
   var memoEl = $('#memo');
