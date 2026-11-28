@@ -891,6 +891,11 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   }
   .panel.is-open{ transform:none; }
 }
+@media (max-width:760px) and (orientation:landscape){
+  .stage{ aspect-ratio:16/9; }
+  .mcard, .mobile-nav{ display:none; }
+}
+
 @media (max-width:380px){
   .brand__title{ letter-spacing:.14em; font-size:13px; }
 }
