@@ -57,10 +57,13 @@ button{ font:inherit; color:inherit; }
 .app{
   width:100%;
   max-width:1260px;
+  min-height:100vh;
+  min-height:100dvh;
   margin:0 auto;
   padding:clamp(10px,2vw,22px) clamp(10px,2.4vw,26px) clamp(18px,3vw,34px);
   display:flex;
   flex-direction:column;
+  justify-content:center;
   gap:clamp(10px,1.6vw,16px);
 }
 
@@ -1209,6 +1212,7 @@ button{ font:inherit; color:inherit; }
   .monitor{ left:34%; top:0; width:46%; }
   .lamp{ top:-34%; }
   .cork__notes{ gap:3%; }
+  .sticky{ font-size:clamp(7px, 2.3vw, 11px); width:46%; min-height:42%; }
   .underbar{ font-size:10.5px; }
   .underbar__right .chip{ display:none; }
 }
@@ -2068,11 +2072,11 @@ button{ font:inherit; color:inherit; }
   })();
 
   /* ---------------------------------------------------------------- idle wandering */
-  var idleSpots = [
-    { x: 26, y: 84 }, { x: 38, y: 88 }, { x: 50, y: 83 },
-    { x: 60, y: 87 }, { x: 72, y: 80 }, { x: 84, y: 86 },
-    { x: 44, y: 79 }, { x: 30, y: 90 }
-  ];
+  var idleSpots = window.innerWidth <= 720
+    ? [{ x: 20, y: 92 }, { x: 33, y: 93 }, { x: 52, y: 82 }, { x: 62, y: 90 }, { x: 74, y: 84 }, { x: 88, y: 91 }, { x: 47, y: 93 }]
+    : [{ x: 26, y: 84 }, { x: 38, y: 88 }, { x: 50, y: 83 },
+       { x: 60, y: 87 }, { x: 72, y: 80 }, { x: 84, y: 86 },
+       { x: 44, y: 79 }, { x: 30, y: 90 }];
   var idleTimer = null;
   function scheduleIdle() {
     if (idleTimer) window.clearTimeout(idleTimer);
