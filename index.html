@@ -337,6 +337,13 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
 }
 .stage[data-mode="rest"] .fx--sofa{ opacity:.85; }
 
+/* 은은한 비네트 — 방이 한 장면처럼 보이게 */
+.vignette{
+  position:absolute; inset:0; z-index:5;
+  pointer-events:none;
+  background:radial-gradient(125% 105% at 50% 44%, transparent 52%, rgba(38,24,10,.24) 100%);
+}
+
 /* 부유하는 먼지 */
 .dust{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
 .dust i{
@@ -405,10 +412,10 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
 .hot.is-active .hot__tag{ opacity:1; transform:translate(-50%,0); }
 
 /* 첫 방문 안내: 핫스팟이 순서대로 은은하게 빛난다 */
-.hot.is-hint .hot__wash{ animation:hint 1.9s var(--ease) forwards; }
+.hot.is-hint .hot__wash{ animation:hint 1.35s var(--ease) forwards; }
 @keyframes hint{
   0%{ opacity:0; }
-  35%{ opacity:.95; }
+  40%{ opacity:.5; }
   100%{ opacity:0; }
 }
 
@@ -432,7 +439,7 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
 .yong{
   position:absolute;
   left:36%; top:88%;
-  width:7%;
+  width:8%;
   transform:translate(-50%,-100%) scale(var(--s,1));
   transform-origin:50% 100%;
   z-index:10;
@@ -777,7 +784,7 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   .underbar__note{ display:none; }
   .bubble{ max-width:min(210px, 60vw); font-size:12.5px; padding:9px 12px; }
   .mobile-only{ display:flex; }
-  .yong{ width:9.5%; }
+  .yong{ width:10.5%; }
   .hot__tag{ font-size:11px; padding:5px 10px; }
 
   /* 모바일: 소품 바로가기 */
@@ -916,6 +923,7 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
         <div class="fx fx--sofa" aria-hidden="true"></div>
         <div class="fx fx--steam" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="dust" id="dust" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
 
         <!-- 좌표: 배경 이미지(1672×941) 기준 비율 -->
         <button class="hot" data-obj="coffee" style="--x:3%;--y:29%;--w:22.5%;--h:34%" aria-label="커피 바">
@@ -1694,12 +1702,14 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   /* ---------------------------------------------------------------- hotspot tour */
   function hotspotTour() {
     if (reduceMotion) return;
-    var hots = $$('.hot');
-    hots.forEach(function (h, i) {
+    var kinds = ['desk', 'board', 'coffee', 'sofa'];
+    kinds.forEach(function (kind, i) {
+      var el = $('.hot[data-obj="' + kind + '"]');
+      if (!el) return;
       window.setTimeout(function () {
-        h.classList.add('is-hint');
-        window.setTimeout(function () { h.classList.remove('is-hint'); }, 2000);
-      }, 1400 + i * 320);
+        el.classList.add('is-hint');
+        window.setTimeout(function () { el.classList.remove('is-hint'); }, 1500);
+      }, 2200 + i * 1700);
     });
   }
 
