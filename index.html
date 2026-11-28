@@ -1786,9 +1786,13 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   function init() {
     var savedMode = load(KEY.mode, 'work');
     var savedMood = load(KEY.mood, null);
-    if (!savedMood) {
+    /* 새 디자인(v2)을 처음 여는 순간에는 시간대에 맞는 조명으로 보여준다.
+       이후에는 Jessie 님이 고른 조명을 그대로 기억한다. */
+    var seenV2 = load('agit.seen.v2', false);
+    if (!seenV2 || !savedMood) {
       var h = new Date().getHours();
       savedMood = (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 20 ? 'dusk' : 'night');
+      save('agit.seen.v2', true);
     }
     var todos = load(KEY.todos, []);
     state.todos = Array.isArray(todos) ? todos.filter(function (t) { return t && typeof t.text === 'string'; }) : [];
