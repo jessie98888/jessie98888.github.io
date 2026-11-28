@@ -65,7 +65,7 @@ body[data-mood="dusk"]{
   --bg-3:#e3c3a4;
   --ink:#2f2318;
   --ink-soft:#71573f;
-  --ink-mute:#9c8168;
+  --ink-mute:#8a7460;
   --line:rgba(96,58,28,.15);
   --line-strong:rgba(96,58,28,.24);
   --accent:#b3622c;
@@ -76,7 +76,7 @@ body[data-mood="night"]{
   --bg-3:#0a0908;
   --ink:#f4eade;
   --ink-soft:#c6b6a4;
-  --ink-mute:#8b7d6e;
+  --ink-mute:#a89a8c;
   --glass:rgba(32,28,24,.56);
   --glass-2:rgba(38,33,28,.84);
   --line:rgba(255,238,216,.13);
@@ -258,7 +258,7 @@ body[data-mood="night"] .scene__img[data-mood="night"]{ opacity:1; }
 }
 .light--day{ background:radial-gradient(90% 70% at 76% 12%, rgba(255,246,224,.55), transparent 62%); mix-blend-mode:soft-light; }
 .light--dusk{ background:radial-gradient(100% 80% at 78% 16%, rgba(255,150,70,.42), transparent 66%), linear-gradient(200deg, rgba(120,60,110,.16), transparent 55%); mix-blend-mode:soft-light; }
-.light--night{ background:radial-gradient(110% 90% at 50% 40%, rgba(70,110,190,.20), transparent 70%), linear-gradient(180deg, rgba(6,10,22,.34), rgba(4,6,14,.44)); mix-blend-mode:multiply; }
+.light--night{ background:radial-gradient(110% 90% at 50% 40%, rgba(70,110,190,.13), transparent 70%), linear-gradient(180deg, rgba(6,10,22,.14), rgba(4,6,14,.24)); mix-blend-mode:multiply; }
 body[data-mood="day"] .light--day,
 body[data-mood="dusk"] .light--dusk,
 body[data-mood="night"] .light--night{ opacity:1; }
@@ -342,6 +342,7 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
   position:absolute; inset:0; z-index:5;
   pointer-events:none;
   background:radial-gradient(125% 105% at 50% 44%, transparent 52%, rgba(38,24,10,.24) 100%);
+  transition:opacity 1.2s var(--ease);
 }
 
 /* 부유하는 먼지 */
@@ -377,10 +378,8 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
   border-radius:inherit;
   opacity:0;
   transition:opacity .38s var(--ease);
-  background:
-    radial-gradient(110% 90% at 50% 78%, rgba(255,255,255,.32), rgba(255,255,255,0) 68%),
-    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 60%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 -18px 30px -18px rgba(255,255,255,.7);
+  background:radial-gradient(110% 90% at 50% 78%, rgba(255,255,255,.24), rgba(255,255,255,0) 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);
 }
 .hot:hover .hot__wash,
 .hot:focus-visible .hot__wash,
@@ -543,6 +542,7 @@ body[data-mood="dusk"] .fx--lamp{ opacity:.9; }
   letter-spacing:.04em;
 }
 .underbar__sep{ width:1px; height:12px; background:var(--line-strong); }
+body[data-mood="night"] .vignette{ opacity:.5; }
 .underbar__note{ display:flex; align-items:center; gap:6px; }
 .underbar__right{ margin-left:auto; display:flex; align-items:center; gap:7px; }
 .chip{
@@ -773,7 +773,7 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   .app{ max-width:100%; justify-content:flex-start; }
 }
 @media (max-width:760px){
-  .stage{ aspect-ratio:16/10; border-radius:20px; }
+  .stage{ aspect-ratio:4/3; border-radius:20px; }
   .topbar{ padding:8px 10px 8px 13px; border-radius:16px; }
   .brand__sub{ display:none; }
   .modes{ order:3; width:100%; }
@@ -781,10 +781,10 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   .icon-btn__label{ display:none; }
   .icon-btn{ padding:0 10px; }
   .underbar{ font-size:10.5px; padding:0 4px; }
-  .underbar__note{ display:none; }
+  .underbar__note, .underbar__sep{ display:none; }
   .bubble{ max-width:min(210px, 60vw); font-size:12.5px; padding:9px 12px; }
   .mobile-only{ display:flex; }
-  .yong{ width:10.5%; }
+  .yong{ width:12%; }
   .hot__tag{ font-size:11px; padding:5px 10px; }
 
   /* 모바일: 소품 바로가기 */
@@ -848,6 +848,17 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
   }
   .mcard__empty{ font-size:12px; color:var(--ink-mute); padding:2px 0 4px; }
   .mcard__more{ font-size:11px; color:var(--ink-mute); margin-top:6px; }
+  .mcard__memo{
+    margin:0;
+    font-family:"Gaegu","Noto Sans KR",sans-serif;
+    font-size:14.5px; line-height:1.62;
+    color:var(--ink-soft);
+    white-space:pre-wrap;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
   .panel{
     top:auto; left:0; right:0; bottom:0;
     width:100%; max-height:84vh;
@@ -1023,6 +1034,14 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
       <ul class="mcard__list" id="mcardList"></ul>
       <p class="mcard__empty" id="mcardEmpty">아직 할 일이 없어. 보드를 열어 첫 번째를 적어볼까?</p>
       <p class="mcard__more" id="mcardMore" hidden></p>
+    </section>
+
+    <section class="mcard mobile-only" id="memoCard" aria-label="오늘의 메모 요약">
+      <div class="mcard__head">
+        <span class="mcard__title">오늘의 메모</span>
+        <button class="mcard__open" id="memoOpen">메모 열기</button>
+      </div>
+      <p class="mcard__memo" id="memoPreview">아직 적어둔 메모가 없어.</p>
     </section>
 
     <div class="underbar">
@@ -1554,6 +1573,7 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
 
   memoEl.addEventListener('input', function () {
     memoState.textContent = '저장 중…';
+    renderMemoPreview();
     if (memoTimer) window.clearTimeout(memoTimer);
     memoTimer = window.setTimeout(function () {
       save(KEY.memo, memoEl.value);
@@ -1617,6 +1637,15 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
 
   var mcardOpen = $('#mcardOpen');
   if (mcardOpen) mcardOpen.addEventListener('click', function () { openPanel('todo'); });
+  var memoOpen = $('#memoOpen');
+  if (memoOpen) memoOpen.addEventListener('click', function () { openPanel('memo'); });
+
+  function renderMemoPreview() {
+    var el = $('#memoPreview');
+    if (!el) return;
+    var text = String(memoEl.value || '').replace(/\n{3,}/g, '\n\n').trim();
+    el.textContent = text ? text.slice(0, 180) : '아직 적어둔 메모가 없어.';
+  }
 
   /* ---------------------------------------------------------------- mobile nav */
   (function buildMobileNav() {
@@ -1727,6 +1756,7 @@ body[data-mood="night"] .memo-foot .ghost{ background:rgba(255,255,255,.06); }
     setMode(typeof savedMode === 'string' ? savedMode : 'work', { silent: true });
     setMood(typeof savedMood === 'string' ? savedMood : 'day', { silent: true });
     renderTodos();
+    renderMemoPreview();
 
     var start = OBJ_STAND[MODES[state.mode].target] || { x: 36, y: 88 };
     placeYong(start.x + 2, start.y + 1);
