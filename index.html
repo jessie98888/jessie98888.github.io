@@ -2119,7 +2119,7 @@ button{ font:inherit; color:inherit; }
     setMood(typeof savedMood === 'string' ? savedMood : 'day', { silent: true });
     renderTodos();
 
-    placeYong(36, 87);
+    placeYong(window.innerWidth <= 720 ? 62 : 36, 87);
     faceTo(1);
 
     var seen = load(KEY.seen, false);
