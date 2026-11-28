@@ -44,3 +44,7 @@ Pages 소스가 `GitHub Actions`가 아니라 `Deploy from a branch`로 설정�
 
 이 저장소에는 이름 표기(`JESSIE'S AGIT`, `Yong`)만 들어 있습니다.
 전화번호·생일·주소·사업 정보·타인 이름은 넣지 않았습니다.
+
+---
+
+Yong의 아지트 · jessie98888.github.io
