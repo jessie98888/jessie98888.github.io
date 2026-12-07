@@ -540,7 +540,7 @@ button{ -webkit-tap-highlight-color:transparent; }
 }
 .tab{
   position:relative;
-  display:flex; flex-direction:column; align-items:center; gap:3px;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
   padding:7px 0 8px;
   border:0; border-radius:14px;
   background:transparent;
@@ -549,9 +549,9 @@ button{ -webkit-tap-highlight-color:transparent; }
   transition:color .2s var(--tap), background .2s var(--tap);
 }
 .tab svg{ width:22px; height:22px; display:block; shape-rendering:crispEdges; }
-.tab__l{ font-size:10.5px; line-height:1; letter-spacing:.01em; }
+.tab__l{ font-size:10.5px; line-height:1.35; letter-spacing:.01em; }
 .tab.is-on{ color:#0f6f74; background:linear-gradient(180deg,#eafffd,#d7faf7); }
-.tab.is-on .tab__l{ font-family:"Jua",sans-serif; font-size:11px; }
+.tab.is-on .tab__l{ font-family:"Jua",sans-serif; font-size:11px; line-height:1.35; }
 .tab__b{
   position:absolute; top:3px; left:calc(50% + 4px);
   min-width:15px; height:15px; padding:0 3px;
@@ -972,7 +972,7 @@ button{ -webkit-tap-highlight-color:transparent; }
       {
         id: "p-japan",
         t: "12월 일본 콘서트 원정 준비",
-        tag: "진행",
+        tag: "일정 조율",
         state: "wait",
         note: "도쿄 1박 확정 · 후쿠오카 일정 조율 중",
         detail: [
