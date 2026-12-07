@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdf4e6">
+<meta name="color-scheme" content="light">
 <title>피클 비서실</title>
 <meta name="description" content="16비트 도트로 그린 피클의 비서실 — 오늘 할 일, 진행 중인 일, 확인 대기를 한눈에.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,7 +40,7 @@
   --lime-d:#96c933;
   --peach:#ffc79a;
   --peach-d:#d97f3f;
-  --lilac:#cbbcEB;
+  --lilac:#cbbceb;
   --lilac-d:#8468bd;
   --r:22px;
   --tap:cubic-bezier(.22,.8,.24,1);
@@ -541,7 +542,7 @@ button{ -webkit-tap-highlight-color:transparent; }
 .tab{
   position:relative;
   display:flex; flex-direction:column; align-items:center; gap:4px;
-  padding:7px 0 8px;
+  padding:8px 0 8px;
   border:0; border-radius:14px;
   background:transparent;
   color:#a08a6e;
@@ -549,11 +550,11 @@ button{ -webkit-tap-highlight-color:transparent; }
   transition:color .2s var(--tap), background .2s var(--tap);
 }
 .tab svg{ width:22px; height:22px; display:block; shape-rendering:crispEdges; }
-.tab__l{ font-size:10.5px; line-height:1.35; letter-spacing:.01em; }
+.tab__l{ font-size:10.5px; line-height:1.5; letter-spacing:.01em; }
 .tab.is-on{ color:#0f6f74; background:linear-gradient(180deg,#eafffd,#d7faf7); }
-.tab.is-on .tab__l{ font-family:"Jua",sans-serif; font-size:11px; line-height:1.35; }
+.tab.is-on .tab__l{ font-family:"Jua",sans-serif; font-size:11px; line-height:1.5; }
 .tab__b{
-  position:absolute; top:3px; left:calc(50% + 4px);
+  position:absolute; top:5px; right:8px;
   min-width:15px; height:15px; padding:0 3px;
   display:grid; place-items:center;
   border-radius:5px;
@@ -796,7 +797,7 @@ button{ -webkit-tap-highlight-color:transparent; }
     <div class="pagehead">
       <p class="pagehead__k">IN PROGRESS</p>
       <h1>진행 중</h1>
-      <p>이번 주 일정과 굴러가고 있는 일들이야. 카드를 누르면 자세히 보여줄게.</p>
+      <p>이번 주 일정과 굴러가고 있는 일들이야. 눌러서 자세히 보여줄게.</p>
     </div>
     <div class="sec"><h2>이번 주 일정</h2><span class="sec__c" id="weekCount"></span></div>
     <div class="rows" id="weekList"></div>
