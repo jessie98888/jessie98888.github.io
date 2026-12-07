@@ -553,16 +553,17 @@ button{ -webkit-tap-highlight-color:transparent; }
 .tab__l{ font-size:10.5px; line-height:1.5; letter-spacing:.01em; }
 .tab.is-on{ color:#0f6f74; background:linear-gradient(180deg,#eafffd,#d7faf7); }
 .tab.is-on .tab__l{ font-weight:600; }
+.tab__row{ display:inline-flex; align-items:center; gap:4px; }
 .tab__b{
-  position:absolute; top:5px; right:8px;
-  min-width:15px; height:15px; padding:0 3px;
+  min-width:14px; height:14px; padding:0 3px;
   display:grid; place-items:center;
   border-radius:5px;
   background:var(--peach);
   color:#6a3510;
-  font-size:9px; line-height:1;
-  box-shadow:0 0 0 2px rgba(253,244,230,.95);
+  font-size:8.5px; line-height:1;
 }
+.tab__b[hidden]{ display:none; }
+.tab.is-on .tab__b{ background:#ffd0a6; }
 
 /* ---------------------------------------------------------------- sheet */
 .scrim{
@@ -867,8 +868,7 @@ button{ -webkit-tap-highlight-color:transparent; }
         <rect x="6.5" y="6" width="3" height="8" fill="currentColor"/>
         <rect x="11" y="3" width="3" height="11" fill="currentColor"/>
       </svg>
-      <span class="tab__l">진행중</span>
-      <span class="tab__b" id="tabProg" hidden>0</span>
+      <span class="tab__row"><span class="tab__l">진행중</span><span class="tab__b" id="tabProg" hidden>0</span></span>
     </button>
     <button class="tab" type="button" role="tab" data-view="waiting" aria-selected="false">
       <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -881,8 +881,7 @@ button{ -webkit-tap-highlight-color:transparent; }
         <rect x="9" y="8" width="2" height="2" fill="currentColor"/>
         <rect x="7" y="10" width="2" height="2" fill="currentColor"/>
       </svg>
-      <span class="tab__l">대기중</span>
-      <span class="tab__b" id="tabWait" hidden>0</span>
+      <span class="tab__row"><span class="tab__l">대기중</span><span class="tab__b" id="tabWait" hidden>0</span></span>
     </button>
     <button class="tab" type="button" role="tab" data-view="memo" aria-selected="false">
       <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
