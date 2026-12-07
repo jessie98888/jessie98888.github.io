@@ -36,6 +36,8 @@ var DASHBOARD_DATA = {
 
 내 메모·체크리스트는 **브라우저 `localStorage`에만** 저장됩니다.
 서버·DB·계정·추적 없음. 키는 `pickleOffice.memo.v1`, `pickleOffice.todos.v1`.
+이전 아지트 보드(`agit.todos.v1`, `agit.memo.v1`)에 남아 있던 내용은
+첫 방문 때 한 번만 자동으로 옮겨옵니다(`pickleOffice.migrated.v1`).
 
 ## 배포
 

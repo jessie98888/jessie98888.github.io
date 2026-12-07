@@ -1446,6 +1446,34 @@ button{ -webkit-tap-highlight-color:transparent; }
   if (!Array.isArray(todos)) todos = [];
   todos = todos.filter(function (t) { return t && typeof t.text === 'string' && typeof t.id === 'string'; });
 
+  /* 이전 아지트 보드(agit.*)에 남아 있던 할 일·메모를 첫 방문 때 한 번만 옮겨온다. */
+  (function migrateOldBoard() {
+    try {
+      if (window.localStorage.getItem('pickleOffice.migrated.v1')) return;
+      var oldTodos = lsGet('agit.todos.v1', null);
+      if (!todos.length && Array.isArray(oldTodos)) {
+        todos = oldTodos
+          .filter(function (t) { return t && typeof t.text === 'string'; })
+          .map(function (t) {
+            return {
+              id: 'm' + Math.random().toString(36).slice(2, 9),
+              text: String(t.text).slice(0, 80),
+              done: !!t.done
+            };
+          });
+        lsSet(LS_TODOS, todos);
+      }
+      if (!memoEl.value) {
+        var oldMemo = lsGet('agit.memo.v1', '');
+        if (typeof oldMemo === 'string' && oldMemo.trim()) {
+          memoEl.value = oldMemo;
+          lsSet(LS_MEMO, memoEl.value);
+        }
+      }
+      window.localStorage.setItem('pickleOffice.migrated.v1', '1');
+    } catch (e) { /* 사생활 보호 모드 등에서는 그냥 건너뛴다 */ }
+  })();
+
   var checkList = $('#checkList');
   var checkEmpty = $('#checkEmpty');
   var checkCount = $('#checkCount');
