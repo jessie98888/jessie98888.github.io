@@ -936,7 +936,7 @@ button{ -webkit-tap-highlight-color:transparent; }
      공개 저장소이므로 전화번호·주소·실명·병원명·정확한 금액은 넣지 않는다.
      ===================================================================== */
   const DASHBOARD_DATA = {
-    updatedAt: "2026-12-29T07:58:00+09:00",
+    updatedAt: "2026-12-30T07:58:00+09:00",
     summary: { today: 3, inProgress: 4, waiting: 4 },
     today: [
       {
@@ -950,16 +950,6 @@ button{ -webkit-tap-highlight-color:transparent; }
         ]
       },
       {
-        id: "t-kmong-prep",
-        t: "크몽 추가 서비스 등록 준비",
-        tag: "1월 4일 전 마감",
-        state: "review",
-        note: "1월 4일부터 등급별 등록 제한이 시작돼서, 그전에 추가할 서비스를 골라 주면 바로 제작해 올릴게.",
-        detail: [
-          "기존 8종과 겹치지 않는 5가지 후보를 준비해 뒀어."
-        ]
-      },
-      {
         id: "t-mail-watch",
         t: "해외 어학연수 메일 회신 대기",
         tag: "회신 체크 중",
@@ -968,9 +958,29 @@ button{ -webkit-tap-highlight-color:transparent; }
         detail: [
           "새 답장이 도착하면 바로 정리해서 알려줄게."
         ]
+      },
+      {
+        id: "t-kmong-prep",
+        t: "크몽 추가 서비스 등록 준비",
+        tag: "1월 4일 전 마감",
+        state: "review",
+        note: "1월 4일부터 등급별 등록 제한이 시작돼서, 그전에 추가할 서비스를 골라 주면 바로 제작해 올릴게.",
+        detail: [
+          "기존 8종과 겹치지 않는 5가지 후보를 준비해 뒀어."
+        ]
       }
     ],
     inProgress: [
+      {
+        id: "p-cooking-class",
+        t: "주말 쿠킹클래스 장소 · 커리큘럼 준비",
+        tag: "게스트 4인 시작",
+        state: "todo",
+        note: "망원 인근 공유주방과 게스트 4인 시작 기준까지 정했고, 호스트 문의 문구도 준비해 뒀어.",
+        detail: [
+          "채팅 문의 후 영문 소개글과 준비물 리스트로 바로 이어갈 수 있어."
+        ]
+      },
       {
         id: "p-stay",
         t: "신규 3룸 숙소 3D 뷰어 · 세팅",
@@ -984,7 +994,7 @@ button{ -webkit-tap-highlight-color:transparent; }
       {
         id: "p-studiosol",
         t: "Studio Sol 0원 디지털 부업",
-        tag: "13일 차 · 판매중",
+        tag: "14일 차 · 판매중",
         state: "live",
         note: "국내 플랫폼 8종 모두 판매 중이고, 1월 4일 등록 제한 전 추가 서비스 구성을 기다리고 있어.",
         detail: [
@@ -999,16 +1009,6 @@ button{ -webkit-tap-highlight-color:transparent; }
         note: "운영 숙소도 함께 담는 큐레이션 사이트의 방향을 3가지 안으로 추려 뒀어.",
         detail: [
           "컨셉만 고르면 필터 화면과 상세 카드 웹페이지를 바로 만들어 줄 수 있어."
-        ]
-      },
-      {
-        id: "p-nz-camp",
-        t: "1월 해외 어학연수 문의",
-        tag: "1월 초 재개관 대기",
-        state: "wait",
-        note: "1곳은 1월 중순 주 시작·동반 수강·외부 숙소 가능 답변을 받았고, 두 곳 모두 연초까지 휴무야.",
-        detail: [
-          "1월 초 재개관 일정에 맞춰 추가 문의나 등록 절차를 이어갈 수 있어."
         ]
       }
     ],
@@ -1034,6 +1034,16 @@ button{ -webkit-tap-highlight-color:transparent; }
         ]
       },
       {
+        id: "w-cooking-next",
+        t: "쿠킹클래스 호스트 문의 · 영문 소개글",
+        tag: "다음 순서 대기",
+        state: "wait",
+        note: "채팅 문의 문구를 직접 보낼지, 영문 체험 소개글·준비물 리스트부터 시작할지 알려줘.",
+        detail: [
+          "정해지는 대로 바로 다음 단계를 준비할게."
+        ]
+      },
+      {
         id: "w-stay-layout",
         t: "신규 숙소 3D 확인 · 작은방·식탁등 선택",
         tag: "선택 대기",
@@ -1041,17 +1051,6 @@ button{ -webkit-tap-highlight-color:transparent; }
         note: "새로 올린 3D 뷰어 배치 확인 후 작은방 1·2안과 거실 식탁등 구매처를 골라줘.",
         detail: [
           "결정해 주면 가구·조명 주문 리스트 정리로 바로 이어갈게."
-        ]
-      },
-      {
-        id: "w-gumi-dubai",
-        t: "가족 식사 예약 · 2월 연휴 호텔 선택",
-        tag: "일정·객실 결정",
-        state: "review",
-        note: "식사 날짜·시간과 2월 연휴 객실 구성을 정해 주면 바로 예약을 이어갈게.",
-        detail: [
-          "식사는 편한 날짜·시간만 정해 주면 바로 예약할 수 있어.",
-          "2월 연휴 숙소는 객실 구성과 항공 일정만 고르면 예약을 이어갈 수 있어."
         ]
       }
     ],
